@@ -1,0 +1,7 @@
+dist
+node_modules
+.env
+.npmrc
+*.log
+.strety-test.env
+.openapi-scratch.*

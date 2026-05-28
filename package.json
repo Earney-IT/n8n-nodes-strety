@@ -1,0 +1,66 @@
+{
+	"name": "n8n-nodes-strety",
+	"version": "0.1.0",
+	"description": "Strety (EOS) node for n8n — goals/rocks, to-dos, issues, scorecard metrics, headlines, meetings, and more. AI-agent ready.",
+	"license": "MIT",
+	"homepage": "https://github.com/Earney-IT/n8n-nodes-strety",
+	"keywords": [
+		"n8n-community-node-package",
+		"strety",
+		"eos",
+		"eos-software",
+		"traction",
+		"rocks",
+		"scorecard",
+		"todos",
+		"issues"
+	],
+	"author": {
+		"name": "Tristen Rice",
+		"email": "support@earneyit.com"
+	},
+	"repository": {
+		"type": "git",
+		"url": "git+https://github.com/Earney-IT/n8n-nodes-strety.git"
+	},
+	"bugs": {
+		"url": "https://github.com/Earney-IT/n8n-nodes-strety/issues"
+	},
+	"scripts": {
+		"build": "n8n-node build",
+		"build:watch": "tsc --watch",
+		"dev": "n8n-node dev",
+		"lint": "n8n-node lint",
+		"lint:fix": "n8n-node lint --fix",
+		"test": "jest",
+		"release": "n8n-node release",
+		"prepublishOnly": "n8n-node build && npm test && n8n-node lint"
+	},
+	"files": [
+		"dist",
+		"README.md",
+		"CHANGELOG.md"
+	],
+	"n8n": {
+		"n8nNodesApiVersion": 1,
+		"strict": false,
+		"credentials": [
+			"dist/credentials/StretyOAuth2Api.credentials.js"
+		],
+		"nodes": [
+			"dist/nodes/Strety/Strety.node.js"
+		]
+	},
+	"devDependencies": {
+		"@n8n/node-cli": "*",
+		"@types/jest": "^30.0.0",
+		"jest": "^30.4.2",
+		"prettier": "3.8.3",
+		"release-it": "20.0.1",
+		"ts-jest": "^29.4.11",
+		"typescript": "5.9.3"
+	},
+	"peerDependencies": {
+		"n8n-workflow": "*"
+	}
+}
