@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 60 60" width="60" height="60">
+  <title>Strety</title>
+  <rect width="60" height="60" rx="12" ry="12" fill="#6C5CE7"/>
+  <text
+    x="30"
+    y="43"
+    font-family="'Helvetica Neue', Helvetica, Arial, sans-serif"
+    font-size="38"
+    font-weight="700"
+    text-anchor="middle"
+    fill="#ffffff"
+    letter-spacing="-1">S</text>
+</svg>

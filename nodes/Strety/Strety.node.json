@@ -1,0 +1,18 @@
+{
+	"node": "n8n-nodes-strety.strety",
+	"nodeVersion": "1.0",
+	"codexVersion": "1.0",
+	"categories": ["Miscellaneous"],
+	"resources": {
+		"credentialDocumentation": [
+			{
+				"url": "https://github.com/Earney-IT/n8n-nodes-strety"
+			}
+		],
+		"primaryDocumentation": [
+			{
+				"url": "https://github.com/Earney-IT/n8n-nodes-strety"
+			}
+		]
+	}
+}
