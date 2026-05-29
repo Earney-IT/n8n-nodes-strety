@@ -1,0 +1,93 @@
+import { ResourceDescriptor } from '../types';
+
+export const descriptor: ResourceDescriptor = {
+	name: 'todo',
+	displayName: 'Todo',
+	jsonApiType: 'todos',
+	path: 'todos',
+	operations: ['getAll', 'get', 'create', 'update', 'delete'],
+	fields: [
+		{
+			displayName: 'Title',
+			name: 'title',
+			attribute: 'title',
+			type: 'string',
+			default: '',
+			required: true,
+		},
+		{
+			displayName: 'Description',
+			name: 'description',
+			attribute: 'description',
+			type: 'string',
+			default: '',
+		},
+		{
+			displayName: 'Assignee',
+			name: 'assignee_id',
+			attribute: 'assignee_id',
+			type: 'options',
+			default: '',
+			loadOptionsMethod: 'getPeople',
+			description: 'Choose from the list, or specify an ID using an <a href="https://docs.n8n.io/code/expressions/">expression</a>',
+			relationship: { name: 'assignee', type: 'people' },
+		},
+		{
+			displayName: 'Due Date',
+			name: 'due_date',
+			attribute: 'due_date',
+			type: 'string',
+			default: '',
+			description: 'ISO 8601 date',
+		},
+		{
+			displayName: 'Priority',
+			name: 'priority',
+			attribute: 'priority',
+			type: 'string',
+			default: '',
+		},
+		{
+			displayName: 'Completed At',
+			name: 'completed_at',
+			attribute: 'completed_at',
+			type: 'string',
+			default: '',
+			description: 'Set to an ISO timestamp to complete, empty to reopen',
+		},
+		{
+			displayName: 'Fields (JSON)',
+			name: 'fields',
+			attribute: '__attributes',
+			type: 'json',
+			default: '{}',
+			onOperations: ['create', 'update'],
+			description:
+				'Additional resource attributes as a JSON object (Strety JSON:API attributes), merged into the request body',
+		},
+	],
+	filters: [
+		{
+			displayName: 'Assignee ID',
+			name: 'assignee_id',
+			attribute: 'assignee_id',
+			type: 'string',
+			default: '',
+		},
+		{
+			displayName: 'Team ID',
+			name: 'team_id',
+			attribute: 'team_id',
+			type: 'string',
+			default: '',
+		},
+		{
+			displayName: 'Completed',
+			name: 'completed',
+			attribute: 'completed',
+			type: 'boolean',
+			default: false,
+		},
+	],
+	includes: ['assignee', 'team'],
+};
