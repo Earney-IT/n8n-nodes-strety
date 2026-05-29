@@ -359,6 +359,46 @@ test('json-type field: string value is parsed and merged into attributes', async
 	});
 });
 
+test('json-type field with attribute __attributes is spread into attributes (passthrough)', async () => {
+	const d: ResourceDescriptor = {
+		name: 'todo',
+		displayName: 'Todo',
+		jsonApiType: 'todos',
+		path: 'todos',
+		operations: ['create'],
+		fields: [
+			{
+				name: 'title',
+				attribute: 'title',
+				displayName: 'Title',
+				type: 'string',
+				required: true,
+			},
+			{
+				name: 'fields',
+				attribute: '__attributes',
+				displayName: 'Fields (JSON)',
+				type: 'json',
+				default: '{}',
+				onOperations: ['create', 'update'],
+				description: 'Additional resource attributes as a JSON object',
+			},
+		],
+	};
+	const ctx = makeCtx({
+		params: { operation: 'create', title: 'My Todo', fields: '{"priority":"high","due_date":"2026-01-01"}' },
+		httpResponses: [{ data: { id: '1', type: 'todos', attributes: { title: 'My Todo' } } }],
+	});
+	await executeGeneric.call(ctx, d, 0);
+	// passthrough fields must be spread into attributes, NOT nested under '__attributes'
+	expect(ctx._calls[0].body.data.attributes).toEqual({
+		title: 'My Todo',
+		priority: 'high',
+		due_date: '2026-01-01',
+	});
+	expect(ctx._calls[0].body.data.attributes).not.toHaveProperty('__attributes');
+});
+
 // ── custom idParam ─────────────────────────────────────────────────────────
 
 test('custom idParam used for get/update/delete', async () => {

@@ -66,7 +66,12 @@ export async function executeGeneric(
 					typeof v === 'string'
 						? (JSON.parse(v) as IDataObject)
 						: (v as IDataObject);
-				attributes[f.attribute] = parsed;
+				if (f.attribute === '__attributes') {
+					// Passthrough field: spread all keys into attributes directly
+					Object.assign(attributes, parsed);
+				} else {
+					attributes[f.attribute] = parsed;
+				}
 			} else {
 				attributes[f.attribute] = v as IDataObject[keyof IDataObject];
 			}
