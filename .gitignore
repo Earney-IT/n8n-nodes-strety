@@ -5,3 +5,4 @@ node_modules
 *.log
 .strety-test.env
 .openapi-scratch.*
+.assemble-check.ts
