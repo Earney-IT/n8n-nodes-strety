@@ -1,6 +1,6 @@
 {
 	"name": "n8n-nodes-strety",
-	"version": "0.1.0",
+	"version": "0.1.1",
 	"description": "Strety (EOS) node for n8n — goals/rocks, to-dos, issues, scorecard metrics, headlines, meetings, and more. AI-agent ready.",
 	"license": "MIT",
 	"homepage": "https://github.com/Earney-IT/n8n-nodes-strety",

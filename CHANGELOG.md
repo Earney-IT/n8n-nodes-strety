@@ -2,6 +2,10 @@
 
 All notable changes to `n8n-nodes-strety` will be documented here.
 
+## 0.1.1 — 2026-05-29
+
+- Use the official Strety brand logo as the node icon.
+
 ## 0.1.0 — 2026-05-29
 
 Initial release.
